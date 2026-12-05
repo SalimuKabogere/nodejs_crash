@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops in js</title>
+</head>
+<body>
+    <form name="selectForm">
+        <label for="name-select">Chooose the names of your family</label>
+        <select name="names-selected" id="names" multiple style="display: inline-block; width: 200px;">
+            <option value="Salimu" selected>Salimu</option>
+            <option value="Alima">Alima</option>
+            <option value="Shamim">Shamim</option>
+            <option value="Ayla">Ayla</option>
+            <option value="Wamala">Wamala</option>
+            <option value="Princess">Princess</option>
+        </select>
+        <br></br>
+        <button id="btn" name="button">How many names are selected?</button>
+    </form>
+</body>
+<script>
+    function countSelected(selectObject){
+        // console.log(selectObject);  
+        let numberSelected = 0;
+        // console.log(selectObject.options); 
+        for ( let i = 0; i < selectObject.options.length; i++) {
+            // console.log(i);
+            if (selectObject.options[i].selected){
+                numberSelected ++;
+            }
+        }
+        console.log(`The number of names selected: ${numberSelected}`);
+        return numberSelected;
+    }
+
+    const btn = document.getElementById("btn");
+    btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        const names_count = document.getElementById("names");
+        countSelected(names_count);
+    })
+</script>
+</html>
